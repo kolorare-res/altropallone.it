@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contatti & Collaborazioni — AltroPallone</title>
+  <link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css">
+</head>  
+<body style="scroll-behavior: smooth;">
+
+  <!-- NAVBAR -->
+  <header>
+    <div class="nav-inner">
+      <a href="index.html" class="logo">
+        <img src="img/lg-altropallone.svg" alt="AltroPallone" style="width:160px; height:auto;">
+      </a>  
+      <nav>
+        <a href="chi-siamo.html">Chi Siamo</a>
+        <a href="il-premio.html">Il Premio</a>
+        <a href="progetti.html">I Progetti</a>
+        <a href="bibliotecadellosportgiannimura.html">La Biblioteca</a>
+        <a href="contatti.html" class="btn btn-menu">Partecipa</a>
+      </nav>
+      <button class="menu-toggle" id="menuToggle" onclick="toggleMenu()">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- 1. HERO -->
+  <section class="hero-page" style="position: relative; overflow: hidden; padding-top: 64px;">
+    <div class="container" style="position: relative; z-index: 2;">
+      <span class="section-label">Unisciti a noi</span>
+      <h1>Contatti & <span class="accent">Collaborazioni</span></h1>
+      <p>Vuoi chiedere informazioni, diventare volontario o sostenere i nostri progetti? Ecco come fare la differenza insieme a noi.</p>
+    </div>
+  </section>
+  
+  <!-- 2. LE TRE MODALITÀ DI COLLABORAZIONE -->
+  <section style="background-color: #f4f4f4; padding-block: 60px; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);">
+    <div class="container">
+      
+      <span class="section-label" style="margin-bottom: 16px; display: block;">Come aiutarci</span>
+      <h2 style="font-size: clamp(24px, 3vw, 32px); font-weight: 800; margin-top: 0; margin-bottom: 32px; letter-spacing: -0.02em;">Sostieni le nostre attività</h2>
+      
+      <div class="pillars">
+          
+          <!-- Opzione 1: Donazioni -->
+          <div class="pillar" style="padding: 32px; display: flex; flex-direction: column; justify-content: space-between; min-height: 300px; background: #ffffff; border-radius: 12px; border: 1px solid #E5E5E5;">
+              <div>
+                  <strong style="display: block; font-size: 11px; text-transform: uppercase; letter-spacing: 0.15em; color: var(--primary); margin-bottom: 12px;">Sostieni</strong>
+                  <h3 style="font-size: 22px; font-weight: 700; margin-bottom: 12px;">Donazioni</h3>
+                  <p style="color: #666; font-size: 15px; line-height: 1.6; margin-bottom: 24px;">Il tuo contributo si trasforma in attrezzature sportive e borse di studio per i ragazzi delle nostre periferie.</p>
+              </div>
+              <div style="background: #f4f4f4; padding: 14px; border-radius: 8px; text-align: center; border: 1px dashed #E5E5E5;">
+                  <span style="font-size: 10px; text-transform: uppercase; letter-spacing: 0.05em; color: #666; display: block; margin-bottom: 4px;">Codice IBAN</span>
+                  <strong style="font-size: 13px; letter-spacing: 0.05em; font-family: monospace;">IT 99 C 12345 67890 123456789012</strong>
+              </div>
+          </div>
+          
+          <!-- Opzione 2: Volontariato -->
+          <div class="pillar" style="padding: 32px; display: flex; flex-direction: column; justify-content: space-between; min-height: 300px; background: #ffffff; border-radius: 12px; border: 1px solid #E5E5E5;">
+              <div>
+                  <strong style="display: block; font-size: 11px; text-transform: uppercase; letter-spacing: 0.15em; color: var(--primary); margin-bottom: 12px;">Partecipa</strong>
+                  <h3 style="font-size: 22px; font-weight: 700; margin-bottom: 12px;">Volontariato</h3>
+                  <p style="color: #666; font-size: 15px; line-height: 1.6; margin-bottom: 24px;">Metti in gioco le tue competenze. Cerchiamo appassionati di sport ed educatori per il supporto allo studio pomeridiano.</p>
+              </div>
+              <a href="#modulo-contatto" style="display: inline-block; padding: 14px 24px; background: var(--primary); color: #ffffff; text-decoration: none; border-radius: 8px; font-weight: 700; text-align: center; font-size: 13px; text-transform: uppercase; letter-spacing: 0.06em;">Diventa Volontario</a>
+          </div>
+          
+          <!-- Opzione 3: 5x1000 -->
+          <div class="pillar" style="padding: 32px; display: flex; flex-direction: column; justify-content: space-between; min-height: 300px; background: #ffffff; border-radius: 12px; border: 1px solid #E5E5E5;">
+              <div>
+                  <strong style="display: block; font-size: 11px; text-transform: uppercase; letter-spacing: 0.15em; color: var(--primary); margin-bottom: 12px;">A costo zero</strong>
+                  <h3 style="font-size: 22px; font-weight: 700; margin-bottom: 12px;">5x1000</h3>
+                  <p style="color: #666; font-size: 15px; line-height: 1.6; margin-bottom: 24px;">Un gesto gratuito che per noi vale tantissimo. Inserisci il nostro codice fiscale nella tua prossima dichiarazione dei redditi.</p>
+              </div>
+              <div style="background: #f4f4f4; padding: 14px; border-radius: 8px; text-align: center; border: 1px dashed #E5E5E5;">
+                  <span style="font-size: 10px; text-transform: uppercase; letter-spacing: 0.05em; color: #666; display: block; margin-bottom: 4px;">Codice Fiscale</span>
+                  <strong style="font-size: 15px; letter-spacing: 0.05em;">12345678901</strong>
+              </div>
+          </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. DOPPIA COLONNA (Recapiti 1/3 e Form 2/3) -->
+  <section class="text-section" style="padding-block: 80px;">
+    <div class="container" style="display: flex; flex-wrap: wrap; gap: 48px;">
+        
+        <!-- COLONNA SINISTRA: RECAPITI -->
+        <div style="flex: 1 1 280px;">
+            <span class="section-label" style="margin-bottom: 12px; display: block;">Info dirette</span>
+            <h2 style="font-size: 28px; font-weight: 800; margin-top: 0; margin-bottom: 16px;">I Nostri Recapiti</h2>
+            <p style="color: #666; font-size: 16px; line-height: 1.6; margin-bottom: 32px;">Se preferisci scriverci direttamente o passare a trovarci, ecco i riferimenti ufficiali dell'associazione.</p>
+            
+            <div style="display: flex; flex-direction: column; gap: 24px;">
+                <div>
+                    <strong style="display: block; font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--primary); margin-bottom: 4px;">Sede Operativa</strong>
+                    <p style="font-size: 16px; margin: 0; font-weight: 500;">Via del Campo Sportivo 45, Roma</p>
+                </div>
+                <div>
+                    <strong style="display: block; font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--primary); margin-bottom: 4px;">Posta Elettronica</strong>
+                    <p style="font-size: 16px; margin: 0; font-weight: 500;">info@tuasocieta.it</p>
+                </div>
+                <div>
+                    <strong style="display: block; font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--primary); margin-bottom: 4px;">Telefono</strong>
+                    <p style="font-size: 16px; margin: 0; font-weight: 500;">+39 06 1234567</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- COLONNA DESTRA: FORM -->
+        <div id="modulo-contatto" style="flex: 2 1 500px; border-left: 1px solid #E5E5E5; padding-left: min(48px, 6vw);">
+            <h2 style="font-size: 28px; font-weight: 800; margin-top: 0; margin-bottom: 16px;">Scrivici un messaggio</h2>
+            <p style="color: #666; font-size: 16px; line-height: 1.6; margin-bottom: 32px;">Compila i campi. Ti risponderemo il prima possibile.</p>
+
+            <form style="display: flex; flex-direction: column; gap: 20px;">
+                <div>
+                    <label style="display: block; font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 8px;">Nome e Cognome</label>
+                    <input type="text" required style="width: 100%; padding: 14px; border: 1px solid #E5E5E5; border-radius: 8px; font-family: inherit; font-size: 16px; background: #ffffff; box-sizing: border-box;">
+                </div>
+                <div>
+                    <label style="display: block; font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 8px;">Indirizzo Email</label>
+                    <input type="email" required style="width: 100%; padding: 14px; border: 1px solid #E5E5E5; border-radius: 8px; font-family: inherit; font-size: 16px; background: #ffffff; box-sizing: border-box;">
+                </div>
+                <div>
+                    <label style="display: block; font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 8px;">Come vuoi collaborare?</label>
+                    <select style="width: 100%; padding: 14px; border: 1px solid #E5E5E5; border-radius: 8px; font-family: inherit; font-size: 16px; background: #ffffff; appearance: none; -webkit-appearance: none; box-sizing: border-box;">
+                        <option>Richiesta informazioni generali</option>
+                        <option>Diventare Volontario</option>
+                        <option>Proporre una Partnership / Donazione</option>
+                        <option>Biblioteca dello Sport Gianni Mura</option>
+                    </select>
+                </div>
+                <div>
+                    <label style="display: block; font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 8px;">Messaggio</label>
+                    <textarea rows="5" required style="width: 100%; padding: 14px; border: 1px solid #E5E5E5; border-radius: 8px; font-family: inherit; font-size: 16px; background: #ffffff; resize: vertical; box-sizing: border-box;"></textarea>
+                </div>
+                <button type="submit" class="btn" style="border: none; cursor: pointer; align-self: flex-start;">Invia Richiesta</button>
+            </form>
+        </div>
+        
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="logo">
+            <img src="img/lg-altropallone.svg" alt="AltroPallone">
+            <span class="logo-text">AltroPallone</span>
+          </div>
+          <p>ENTE DEL TERZO SETTORE</p>
+          <p>ASSOCIAZIONE SPORTIVA DILETTANTISTICA</p>
+          <p>ASSOCIAZIONE DI PROMOZIONE SOCIALE</p>
+        </div>
+        <div class="footer-col">
+          <h4>Naviga</h4>
+          <a href="index.html">Home</a>
+          <a href="chi-siamo.html">Chi Siamo</a>
+          <a href="il-premio.html">Il Premio</a>
+          <a href="progetti.html">I Progetti</a>
+          <a href="bibliotecadellosportgiannimura.html">La Biblioteca</a>
+          <a href="contatti.html">Partecipa</a>
+        </div>
+        <div class="footer-col">
+          <h4>Contatti</h4>
+          <p>via F.Confalonieri 3 Milano</p>
+          <p>+39 0236598366</p>
+          <p>altropallone@gmail.com</p>
+          <div class="footer-social">
+            <a href="https://www.facebook.com/laltropallone.onlus" target="_blank" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M22 12a10 10 0 1 0-11.56 9.88v-6.99H7.9V12h2.54V9.8c0-2.5 1.5-3.88 3.77-3.88 1.1 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.62.77-1.62 1.56V12h2.76l-.44 2.89h-2.32v6.99A10 10 0 0 0 22 12z"/></svg></a>
+            <a href="https://www.instagram.com/altropallone_asd_onlus/" target="_blank" aria-label="Instagram"><svg viewBox="0 0 24 24"><path d="M7 2C4.24 2 2 4.24 2 7v10c0 2.76 2.24 5 5 5h10c2.76 0 5-2.24 5-5V7c0-2.76-2.24-5-5-5H7zm0 2h10c1.65 0 3 1.35 3 3v10c0 1.65-1.35 3-3 3H7c-1.65 0-3-1.35-3-3V7c0-1.65 1.35-3 3-3zm10.25 1.5a1.25 1.25 0 1 0 0 2.5 1.25 1.25 0 0 0 0-2.5zM12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm0 2a3 3 0 1 1 0 6 3 3 0 0 1 0-6z"/></svg></a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 AltroPallone. Tutti i diritti riservati.</p>
+        <p>Fatto con <span class="heart">♥</span> per un mondo migliore</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    function toggleMenu() {
+      const nav = document.querySelector('nav');
+      const btn = document.getElementById('menuToggle');
+      nav.classList.toggle('mobile-open');
+      btn.classList.toggle('open');
+    }
+    const header = document.querySelector("header");
+    window.addEventListener("scroll", () => {
+      if (window.scrollY > 40) header.classList.add("scrolled");
+      else header.classList.remove("scrolled");
+    });
+  </script>
+</body>
+</html>

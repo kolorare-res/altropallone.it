@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="Livello_1" data-name="Livello 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500">
+  <defs>
+    <style>
+      .cls-1 {
+        fill: #d2d2d2;
+      }
+
+      .cls-2 {
+        fill: #00a651;
+      }
+
+      .cls-3 {
+        fill: #e10b17;
+      }
+
+      .cls-4 {
+        fill: #ffca00;
+      }
+
+      .cls-5 {
+        fill: #0081c8;
+      }
+    </style>
+  </defs>
+  <path class="cls-5" d="M716.37,327.1c-158.87,0-287.66-128.79-287.66-287.66h287.66v287.66Z"/>
+  <g>
+    <path class="cls-3" d="M800,481.12c-40.77,0-73.82-33.05-73.82-73.82h73.82v73.82Z"/>
+    <g>
+      <polygon class="cls-1" points="181.8 444.62 142.38 444.62 201.88 346.04 241.3 346.04 181.8 444.62"/>
+      <polygon class="cls-1" points="247.99 444.62 208.57 444.62 268.07 346.04 307.49 346.04 247.99 444.62"/>
+      <polygon class="cls-1" points="314.18 444.62 274.76 444.62 334.26 346.04 373.68 346.04 314.18 444.62"/>
+      <polygon class="cls-1" points="380.37 444.62 340.95 444.62 400.45 346.04 439.87 346.04 380.37 444.62"/>
+      <polygon class="cls-1" points="446.56 444.62 407.14 444.62 466.64 346.04 506.06 346.04 446.56 444.62"/>
+      <polygon class="cls-1" points="512.75 444.62 473.33 444.62 532.83 346.04 572.25 346.04 512.75 444.62"/>
+    </g>
+    <rect class="cls-4" x="643.62" y="230.1" width="29.25" height="283.52" transform="translate(1030.0958 -286.3856) rotate(90)"/>
+  </g>
+  <circle class="cls-2" cx="113.1" cy="288.55" r="38.55"/>
+</svg>

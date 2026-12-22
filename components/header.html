@@ -1,0 +1,30 @@
+<!-- NAVBAR -->
+<header>
+  <div class="nav-inner">
+    <a href="index.html" class="logo">
+      <img src="img/lg-altropallone.svg" alt="AltroPallone" style="width:160px; height:auto;">
+    </a>  
+    <nav>
+      <a href="chi-siamo.html">Chi Siamo</a>
+      <a href="il-premio.html">Il Premio</a>
+      <a href="progetti.html">I Progetti</a>
+      <a href="bibliotecadellosportgiannimura.html">La Biblioteca</a>
+      <!-- Sincronizzato su contatti.html per la pagina unica -->
+      <a href="contatti.html" class="btn" style="color: white;">Partecipa</a>
+    </nav>
+    <button class="menu-toggle" id="menuToggle" onclick="toggleMenu()">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<script>
+const header = document.querySelector("header");
+window.addEventListener("scroll", () => {
+  if (window.scrollY > 40) {
+    header.classList.add("scrolled");
+  } else {
+    header.classList.remove("scrolled");
+  }
+});
+</script>

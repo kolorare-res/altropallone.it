@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="Livello_1" xmlns="http://www.w3.org/2000/svg" version="1.1" viewBox="0 0 800 500">
+  <!-- Generator: Adobe Illustrator 30.5.0, SVG Export Plug-In . SVG Version: 2.1.4 Build 167)  -->
+  <defs>
+    <style>
+      .st0 {
+        fill: #ee334e;
+      }
+
+      .st1 {
+        stroke: #d2d2d2;
+      }
+
+      .st1, .st2 {
+        fill: none;
+        stroke-miterlimit: 10;
+        stroke-width: 17.01px;
+      }
+
+      .st3 {
+        fill: #e10b17;
+      }
+
+      .st2 {
+        stroke: #878787;
+      }
+
+      .st4 {
+        fill: #ffca00;
+      }
+
+      .st5 {
+        fill: #0081c8;
+      }
+    </style>
+  </defs>
+  <circle class="st4" cx="296.24" cy="148.77" r="59.57" transform="translate(83.39 402.91) rotate(-76.72)"/>
+  <circle class="st3" cx="149.3" cy="244.91" r="149.3"/>
+  <polygon class="st0" points="672.84 145.93 600.59 104.22 600.59 187.64 672.84 145.93"/>
+  <polygon class="st5" points="742.52 434.96 701.78 394.22 742.52 353.48 725.05 336.01 684.31 376.75 643.57 336.01 626.1 353.48 666.84 394.22 626.1 434.96 643.57 452.43 684.31 411.68 725.05 452.43 742.52 434.96"/>
+  <polyline class="st1" points="260.43 423.23 437.49 461.27 539.57 22.04"/>
+  <path class="st2" d="M493.27,325.25c-46.83-23.38-103.74-4.36-127.12,42.46"/>
+</svg>

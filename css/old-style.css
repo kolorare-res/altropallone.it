@@ -1,0 +1,824 @@
+  <link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --primary: #DC2626;
+      --primary-light: rgba(220,38,38,0.1);
+      --bg: #FCFCFC;
+      --fg: #141414;
+      --muted: #666;
+      --border: #E5E5E5;
+      --card: #FFFFFF;
+      --secondary-bg: #F5F5F5;
+    }
+
+    body {
+      font-family: 'Jost', sans-serif;
+      background: var(--bg);
+      color: var(--fg);
+      line-height: 1.6;
+    }
+
+    /* ── NAVBAR ── */
+    header {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      background: rgba(252,252,252,0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(0,0,0,0.06);
+    }
+    .nav-inner {
+      max-width: 1280px; margin: 0 auto; padding: 0 24px;
+      height: 64px; display: flex; align-items: center; justify-content: space-between;
+    }
+    .logo {
+      display: flex; align-items: center; gap: 10px;
+      text-decoration: none; color: var(--fg);
+    }
+    .logo-icon {
+      width: 36px; height: 36px; border-radius: 50%;
+      background: var(--primary); display: flex; align-items: center; justify-content: center;
+      font-weight: 900; font-size: 15px; color: white; letter-spacing: -0.5px;
+    }
+    .logo-text { font-weight: 800; font-size: 16px; letter-spacing: -0.3px; }
+    nav { display: flex; align-items: center; gap: 32px; }
+    nav a {
+      font-size: 13px; font-weight: 600; text-transform: uppercase;
+      letter-spacing: 0.08em; color: var(--muted); text-decoration: none;
+      transition: color 0.2s;
+    }
+    nav a:hover { color: var(--primary); }
+	
+/* ── IL BOTTONE ROSSO UNIVERSALE ── */
+.btn {
+  display: inline-flex; 
+  align-items: center; 
+  gap: 10px; /* Distanza tra testo e freccia */
+  background: var(--primary); 
+  color: white;
+  border: none; 
+  cursor: pointer; 
+  text-decoration: none;
+  font-family: 'Jost', sans-serif; 
+  font-weight: 700;
+  font-size: 12px; 
+  text-transform: uppercase; 
+  letter-spacing: 0.1em;
+  padding: 10px 24px; 
+  border-radius: 8px; 
+  transition: opacity 0.2s;
+  
+  
+}
+
+@media (max-width: 768px) {
+    /* Si applica SOLO al bottone che ha ANCHE la classe btn-menu */
+    .btn-menu {
+        display: block;          
+        width: 100%;             
+        text-align: center;      
+        box-sizing: border-box;  
+        margin-top: 15px;        
+    }
+}
+
+
+/* ── GENERAZIONE AUTOMATICA DELLA FRECCIA BELLA (SVG) ── */
+.btn::after {
+  content: ""; /* Crea un contenitore vuoto */
+  display: inline-block;
+  width: 14px;  /* Dimensione perfetta per integrarsi col testo */
+  height: 14px;
+  flex-shrink: 0;
+  
+  /* Iniettiamo l'esatto SVG geometrico moderno nel CSS (colorato di bianco) */
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cline x1='5' y1='12' x2='19' y2='12'%3E%3C/line%3E%3Cpolyline points='12 5 19 12 12 19'%3E%3C/polyline%3E%3C/svg%3E");
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+  
+  transition: transform 0.2s ease; /* Prepara il movimento fluido */
+}
+
+/* ── L'ANIMAZIONE SU TUTTI I BOTTONI ── */
+.btn:hover::after {
+  transform: translateX(4px); /* Sposta la freccia a destra di 4px al passaggio del mouse */
+}
+	
+    .btn:hover { opacity: 0.88; }
+    .btn-outline {
+      background: transparent;
+      border: 1.5px solid rgba(255,255,255,0.35);
+      color: white;
+    }
+    .btn-outline:hover { background: rgba(255,255,255,0.1); opacity: 1; }
+    .btn-dark-outline {
+      background: transparent;
+      border: 1.5px solid var(--border);
+      color: var(--fg);
+    }
+    .btn-dark-outline:hover { border-color: var(--primary); color: var(--primary); opacity: 1; }
+
+    /* ── HERO index── */
+    .hero {
+      min-height: 90vh; display: flex; align-items: center;
+      position: relative; overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute; inset: 0;
+    }
+    .hero-bg img { width: 100%; height: 100%; object-fit: cover; }
+    .hero-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to right, rgba(20,20,20,0.92) 0%, rgba(20,20,20,0.65) 60%, rgba(20,20,20,0.25) 100%);
+    }
+    .hero-content {
+      position: relative; z-index: 10;
+      max-width: 1280px; margin: 0 auto; padding: 80px 24px;
+      max-width: 680px; padding-left: 48px;
+    }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 8px 16px; border-radius: 999px;
+      background: rgba(220,38,38,0.18); border: 1px solid rgba(220,38,38,0.3);
+      width: max-content; margin-bottom: 0px;
+    }
+    .hero-badge .dot {
+      width: 8px; height: 8px; border-radius: 50%;
+      background: var(--primary); animation: pulse 2s infinite;
+    }
+    @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.4} }
+    .hero-badge span {
+      font-size: 11px; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 0.2em; color: rgba(255,255,255,0.9);
+    }
+    .hero h1 {
+      font-size: clamp(52px, 8vw, 96px); font-weight: 900;
+      line-height: 0.9; letter-spacing: -0.03em;
+      color: white; margin-top: 13px; margin-bottom: 12px;
+    }
+    .hero h1 .accent { color: var(--primary); }
+    .hero p {
+      font-size: 18px; color: rgba(255,255,255,0.70);
+      max-width: 440px; margin-top: 0px; margin-bottom: 40px; line-height: 1.65;
+    }
+    .hero-btns { display: flex; flex-wrap: wrap; gap: 12px; }
+	
+	
+    /* HERO page*/
+    .hero-page { padding: 60px 24px 40px; background: var(--bg); }
+    .hero-page h1 {
+      font-size: clamp(48px, 7vw, 96px); font-weight: 900;
+      letter-spacing: -0.03em; line-height: 1.0; margin-top: 8px; margin-bottom: 16px;
+    }
+    .hero-page h1 .accent { color: var(--primary); }
+    .hero-page p { font-size: 18px; color: var(--muted); max-width: 580px; line-height: 1.7; margin-bottom: 0px }
+
+    /* ── SECTION HELPERS ── */
+    section { padding: 24px 0px; }
+    .container { max-width: 1280px; margin: 0 auto; }
+    .section-label {
+      font-size: 11px; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 0.3em; color: var(--primary); margin-top: 20px; margin-bottom: 4px;
+      display: block;
+    }
+    .section-title {
+      font-size: clamp(32px, 4vw, 52px); font-weight: 800;
+      letter-spacing: -0.03em; line-height: 1.05;
+	  margin-top: 20px;     /* Disattiva il vuoto automatico del browser SOPRA il titolo */
+  		margin-bottom: 12px; /* Regola lo spazio controllato SOTTO il titolo (prima del paragrafo) */
+}
+    }
+    .section-sub {
+      color: var(--muted); font-size: 17px; line-height: 1.7;
+      margin-top: 0px;
+	  
+    }
+
+    /* ── MISSION PILLARS ── */
+    .mission { background: var(--bg); }
+    .mission-header { text-align: center; max-width: 600px; margin: 0 auto 64px; }
+    .pillars { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; }
+    .pillar {
+      padding: 32px; border-radius: 20px;
+      border: 1px solid var(--border); background: var(--card);
+      transition: border-color 0.3s, box-shadow 0.3s;
+    }
+    .pillar:hover { border-color: rgba(220,38,38,0.3); box-shadow: 0 8px 32px rgba(220,38,38,0.06); }
+    .pillar-icon {
+      width: 56px; height: 56px; border-radius: 50px;
+      background: var(--primary); display: flex; align-items: center;
+      justify-content: center; overflow: hidden; margin-bottom: 24px; 
+	  img {
+  width: 60%;
+  height: 60%;
+  object-fit: contain;
+  display: block;
+}
+    }
+    .pillar h3 { font-size: 20px; font-weight: 800; margin-bottom: 10px; letter-spacing: -0.02em; }
+    .pillar p { color: var(--muted); font-size: 14px; line-height: 1.7; }
+
+    /* ── STATS ── */
+    .stats-section { background: var(--primary); padding: 80px 24px; }
+    .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 32px; text-align: center; }
+    .stat-value { font-size: clamp(40px, 5vw, 56px); font-weight: 900; color: white; letter-spacing: -0.04em; }
+    .stat-label { font-size: 12px; color: rgba(255,255,255,0.65); text-transform: uppercase; letter-spacing: 0.15em; margin-top: 6px; }
+
+    /* ── PREMIO ── */
+    .premio { background: var(--secondary-bg); padding: 60px 24px;}
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; }
+    .two-col img { width: 100%; border-radius: 20px; object-fit: contain; aspect-ratio: auto; }
+    .two-col .text h2 { font-size: clamp(28px, 3.5vw, 42px); font-weight: 800; letter-spacing: -0.03em; margin-top: 0px; margin-bottom: 12px; }
+    .two-col .text p { color: var(--muted); font-size: 15px; line-height: 1.75; margin-top: 0px; margin-bottom: 14px; }
+    .img-wrap { position: relative; }
+    .img-wrap::before {
+      content: ''; position: absolute; inset: -16px;
+      background: var(--transparent); border-radius: 28px; z-index: 0;
+    }
+    .img-wrap img { position: relative; z-index: 1; }
+
+    /* ── BIBLIOTECA ── */
+    .biblioteca {
+      position: relative; padding: 80px 0px; overflow: hidden;
+    }
+    .biblioteca-bg {
+      position: absolute; inset: 0; z-index: 0;
+    }
+    .biblioteca-bg img { width: 100%; height: 100%; object-fit: cover; }
+    .biblioteca-bg::after {
+      content: ''; position: absolute; inset: 0;
+      background: rgba(20,20,20,0.76);
+    }
+    .biblioteca-content {
+      position: relative; z-index: 10;
+      max-width: 640px;
+	  margin: 0;
+	  padding-left: 24px;
+  	  padding-right: 24px;
+    }
+    .biblioteca h2 {
+      font-size: clamp(30px, 4vw, 52px); font-weight: 800;
+      color: white; letter-spacing: -0.03em; margin-top: 0px; margin-bottom: 12px; line-height: 1.1;
+    }
+    .biblioteca p { font-size: 17px; color: rgba(255,255,255,0.70); line-height: 1.4; margin-bottom: 24px; }
+
+    /* ── CTA scura - index── */
+    .cta-section { background: var(--bg); }
+    .cta-box {
+      background: var(--fg); border-radius: 28px;
+      padding: 60px 48px; text-align: center; position: relative; overflow: hidden;
+    }
+    .cta-box::before {
+      content: ''; position: absolute; top: -80px; right: -80px;
+      width: 280px; height: 280px; border-radius: 50%;
+      background: rgba(220,38,38,0.18); filter: blur(60px);
+    }
+    .cta-box::after {
+      content: ''; position: absolute; bottom: -60px; left: -60px;
+      width: 200px; height: 200px; border-radius: 50%;
+      background: rgba(220,38,38,0.10); filter: blur(50px);
+    }
+    .cta-inner { position: relative; z-index: 10; }
+    .cta-box h2 { font-size: clamp(28px, 4vw, 48px); font-weight: 800; color: white; letter-spacing: -0.03em; margin-top: 0px; margin-bottom: 12px;}
+    .cta-box p { color: rgba(255,255,255,0.55); font-size: 16px; max-width: 420px; margin: 0 auto 24px; line-height: 1.7; }
+    .cta-btns { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+	
+	
+    /* CTA chiara-pagine*/
+    .cta { padding: 24px 24px; background: var(--bg); text-align: center; }
+    .cta .section-label { justify-content: center; display: block; }
+    .cta h2 { font-size: clamp(28px, 4vw, 48px); font-weight: 800; letter-spacing: -0.03em; margin-top: 8px; margin-bottom: 16px; }
+    .cta p { color: var(--muted); max-width: 650px; margin: 0 auto 36px; font-size: 16px; line-height: 1.7; }
+	
+	/* ── SEZIONE TESTO SEMPLICE ── */
+.text-section {
+  padding: 24px 24px;       /* Spazio sopra e sotto in linea con le modifiche precedenti */
+  background: var(--bg);     
+}
+
+.text-section h2 {
+  font-size: clamp(32px, 4vw, 48px); /* Fluido: si rimpicciolisce sullo smartphone */
+  font-weight: 800;
+  margin-top: 8px;           /* Spazio calcolato dalla label sopra */
+  margin-bottom: 24px;       /* Spazio prima del testo */
+}
+
+.text-content p {
+  font-size: 18px;
+  line-height: 1.7;          /* Ottima leggibilità per testi lunghi */
+  color: var(--muted);
+  max-width: 100%;          /* a tutta larghezza */
+  margin-bottom: 20px;       /* Spazio tra un paragrafo e l'altro */
+}
+
+/* Rimuove il margine dall'ultimo paragrafo per mantenere i padding precisi */
+.text-content p:last-child {
+  margin-bottom: 0;
+}
+
+/* ── BARRA A SCORRIMENTO (TICKER) ── */
+.ticker-bar {
+  background: var(--primary); /* Sfondo rosso basato sulla tua variabile */
+  overflow: hidden;
+  padding: 14px 0;
+  display: flex;
+  width: 100%;
+  box-shadow: inset 0 4px 20px rgba(0, 0, 0, 0.15); /* Un leggero' ombra interna di classe */
+}
+
+.ticker-track {
+  display: flex;
+  width: max-content;
+  animation: scrollTicker 30s linear infinite; /* Controlla qui la velocità (es. 20s più veloce, 30s più lento) */
+  align-items: center;
+}
+
+/* Evita che l'animazione si blocchi se l'utente passa il mouse sopra (opzionale ma consigliato) */
+.ticker-bar:hover .ticker-track {
+  animation-play-state: paused;
+}
+
+.ticker-items {
+  display: flex;
+  align-items: center; /* Centra testo e pallini in verticale */
+
+  gap: 32px; /* Spazio tra le parole */
+  padding-right: 32px; /* Deve essere uguale al gap per evitare scatti visivi */
+  flex-shrink: 0; /* Impedisce tassativamente al browser di schiacciare il testo */
+}
+
+.ticker-items .ticker-dot {
+  font-size: 28px; /* Ingrandisce solo il pallino */
+  color: rgba(255, 255, 255, 0.55); /* Colore bianco semitrasparente molto elegante */
+  line-height: 0; /* Azzera l'altezza della riga per non sfasare il testo */
+  display: inline-block;
+  transform: translateY(2px); /* Correzione millimetrica per centrarlo all'occhio */
+}
+.ticker-items span, 
+.ticker-items {
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  white-space: nowrap;
+}
+
+/* Il tocco di stile per i pallini di separazione */
+.ticker-items {
+  color: rgba(255, 255, 255, 0.4);
+}
+
+/* ── ANIMAZIONE MAGICA ── */
+@keyframes scrollTicker {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    /* Si sposta esattamente della metà (la lunghezza del primo blocco di testi) */
+    transform: translateX(-50%); 
+  }
+}
+
+/* ACCORDION */
+/* ── ACCORDION CORRETTO ── */
+.section-eyebrow {
+  font-size: .68rem;
+  font-weight: 600;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--primary); /* Sintonizzato sulla tua variabile rossa */
+  margin-bottom: .875rem
+}
+
+.accordion-wrap {
+  margin-top: 1.75rem
+}
+
+.acc-item {
+  border-top: .5px solid var(--border, #e0e0e0); /* Colore di fallback se --border non esiste */
+}
+
+.acc-item:last-child {
+  border-bottom: .5px solid var(--border, #e0e0e0);
+}
+
+.acc-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.15rem 0;
+  background: none;
+  border: none;
+  cursor: pointer;
+  text-align: left;
+  font-family: 'Jost', sans-serif;
+  font-size: .95rem;
+  font-weight: 500;
+  color: var(--text, #141414);
+  transition: color .2s;
+  gap: 1rem;
+  letter-spacing: .01em
+}
+
+.acc-btn:hover {
+  color: var(--primary); /* Il bottone diventa rosso al passaggio del mouse */
+}
+
+.acc-icon {
+  width: 24px;
+  height: 24px;
+  border-radius: 2px;
+  border: .5px solid var(--border, #e0e0e0);
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: .95rem;
+  line-height: 1;
+  transition: all .2s;
+  color: var(--muted, #666);
+  font-weight: 300
+}
+
+/* Quando l'accordion è aperto: l'icona diventa rossa, il + ruota e diventa una X bianca */
+.acc-btn.open .acc-icon {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #fff;
+  transform: rotate(45deg); 
+}
+
+.acc-body {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height .4s ease; /* Gestisce l'animazione fluida di apertura */
+  font-size: .91rem;
+  color: var(--muted, #666);
+  line-height: 1.85;
+  font-weight: 300
+}
+
+.acc-body.open {
+  max-height: 400px; /* Spazio massimo di apertura per far stare comodamente il testo */
+}
+
+.acc-inner {
+  padding-bottom: 1.2rem
+}
+
+/* ── GRIGLIA PROGETTI (1/3 e 2/3) ── */
+.projects-list {
+  display: flex;
+  flex-direction: column;
+  gap: 64px; /* Distanza generosa tra una riga di progetto e l'altra */
+}
+
+.project-item {
+  display: grid;
+  grid-template-columns: 1fr 2fr; /* Configura 1 parte alla foto e 2 parti al testo (1/3 e 2/3) */
+  gap: 48px; /* Spazio orizzontale tra foto e testo */
+  align-items: center; /* Centra verticalmente la foto rispetto al blocco di testo */
+}
+
+.project-img {
+  width: 100%;
+  height: 280px; /* Altezza fissa per rendere tutte le foto armoniose */
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+}
+
+.project-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* Impedisce alle immagini di deformarsi o schiacciarsi */
+}
+
+.project-info {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start; /* Allinea tutto perfettamente a sinistra */
+}
+
+.project-label {
+  font-size: .68rem;
+  font-weight: 600;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--primary); /* Riprende il rosso del tuo sito */
+  margin-bottom: 0.5rem;
+}
+
+.project-title {
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--text, #141414);
+  line-height: 1.2;
+  margin-top: 0;
+  margin-bottom: 0.8rem;
+  letter-spacing: -0.02em;
+}
+
+.project-desc {
+  font-size: .95rem;
+  color: var(--muted, #666);
+  line-height: 1.6;
+  margin-top: 0;
+  margin-bottom: 1.2rem;
+}
+
+.project-tags {
+  display: flex;
+  flex-wrap: wrap; /* Se i tag sono tanti, vanno a capo da soli senza rompersi */
+  margin: -0.2rem; /* Neutralizza il margine dei singoli tag per l'allineamento perfetto */
+}
+
+/* Il tuo codice tag corretto (aggiunto il punto e i colori di sicurezza) */
+.modal-tag {
+  display: inline-block;
+  font-size: .72rem;
+  background: var(--red-light, #fff5f5); /* Rosso chiarissimo di sfondo */
+  color: var(--red-dark, var(--primary));  /* Rosso scuro per il testo */
+  padding: .25rem .65rem;
+  border-radius: 2px;
+  margin: .2rem;
+  font-weight: 600;
+  border: .5px solid rgba(200,16,46,.25);
+  letter-spacing: .04em;
+  text-transform: uppercase;
+}
+
+/* ── BOTTONE DOWNLOAD PDF ── */
+.btn-download {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px; /* Spazio tra l'icona e il testo */
+  margin-top: 1.5rem; /* Distanza dai tag sopra */
+  padding: 0.65rem 1.2rem;
+  background: transparent;
+  border: 1.5px solid var(--primary); /* Bordo con il tuo colore rosso */
+  color: var(--primary);
+  font-family: 'Jost', sans-serif;
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  border-radius: 4px;
+  text-decoration: none;
+  transition: all 0.25s ease;
+  cursor: pointer;
+}
+
+/* Effetto al passaggio del mouse: si colora completamente */
+.btn-download:hover {
+  background: var(--primary);
+  color: #ffffff;
+}
+
+/* Forza l'icona SVG a seguire il colore del testo (bianca su hover, rossa di base) */
+.btn-download svg {
+  transition: transform 0.25s ease;
+}
+
+/* Un piccolo tocco di classe: l'icona fa un micro-scatto verso il basso al passaggio del mouse */
+.btn-download:hover svg {
+  transform: translateY(2px);
+}
+
+/* ── ADATTAMENTO SMARTPHONE (RESPONSIVE) ── */
+@media (max-width: 768px) {
+  .project-item {
+    grid-template-columns: 1fr; /* Su mobile spariscono i terzi: la foto va sopra, il testo sotto */
+    gap: 24px;
+  }
+  
+  .projects-list {
+    gap: 48px; /* Stringe leggermente lo spazio tra i progetti sui telefoni */
+  }
+
+  .project-img {
+    height: 220px; /* Foto leggermente più bassa per non rubare troppo schermo in verticale */
+  }
+}
+
+
+
+/* ── GRIGLIA SEZIONE DOCUMENTI ── */
+.docs-grid {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr; /* La colonna documenti è più larga della governance */
+  gap: 48px; /* Spazio tra le due colonne */
+  align-items: start;
+}
+
+.group-title {
+  font-family: 'Jost', sans-serif;
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: var(--text, #141414);
+  margin-top: 0;
+  margin-bottom: 20px;
+  padding-bottom: 8px;
+  border-bottom: 2px solid var(--primary); /* Sottile linea rossa sotto il titolo della colonna */
+  display: inline-block;
+}
+
+.docs-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px; /* Spazio verticale tra i singoli documenti */
+}
+
+/* ── LA SINGOLA CARD DEL DOCUMENTO ── */
+.doc-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 20px;
+  background: #ffffff;
+  border: 1px solid var(--border, #e0e0e0);
+  border-radius: 6px;
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
+
+.doc-name {
+  font-family: 'Jost', sans-serif;
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--text, #141414);
+  transition: color 0.2s ease;
+}
+
+/* Il quadratino a destra che indica il tipo di file (PDF) */
+.doc-meta {
+  font-size: 0.68rem;
+  font-weight: 700;
+  background: #f0f0f0;
+  color: #666;
+  padding: 4px 8px;
+  border-radius: 4px;
+  letter-spacing: 0.05em;
+  transition: all 0.2s ease;
+}
+
+/* ── EFFETTI HOVER (AL PASSAGGIO DEL MOUSE) ── */
+.doc-card:hover {
+  border-color: var(--primary); /* Il bordo diventa rosso */
+  transform: translateY(-2px);  /* La card fa un micro-salto verso l'alto */
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+.doc-card:hover .doc-name {
+  color: var(--primary); /* Il testo del documento diventa rosso */
+}
+
+.doc-card:hover .doc-meta {
+  background: var(--primary); /* Il tag PDF diventa rosso con testo bianco */
+  color: #ffffff;
+}
+
+/* ── RESPONSIVE PER SMARTPHONE ── */
+@media (max-width: 768px) {
+  .docs-grid {
+    grid-template-columns: 1fr; /* Su mobile le colonne si impilano una sotto l'altra */
+    gap: 32px;
+  }
+}
+
+    /* ── FOOTER ── */
+    footer { background: var(--fg); color: white; padding: 64px 24px 32px; }
+    .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 40px; margin-bottom: 48px; }
+    .footer-brand p { color: rgba(255,255,255,0.50); font-size: 14px; line-height: 1.7; margin-top: 12px; max-width: 320px; }
+    .footer-col h4 { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.2em; color: rgba(255,255,255,0.35); margin-bottom: 16px; }
+    .footer-col a { display: block; color: rgba(255,255,255,0.55); text-decoration: none; font-size: 14px; margin-bottom: 10px; transition: color 0.2s; }
+    .footer-col a:hover { color: var(--primary); }
+    .footer-col p { color: rgba(255,255,255,0.55); font-size: 14px; margin-bottom: 8px; }
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,0.08);
+      padding-top: 24px; display: flex; justify-content: space-between;
+      align-items: center; flex-wrap: wrap; gap: 8px;
+    }
+    .footer-bottom p { color: rgba(255,255,255,0.30); font-size: 12px; }
+    .footer-bottom .heart { color: var(--primary); }
+	
+	
+	 /* il premio: ALBO D'ORO */
+    .albo { padding: 60px 24px; background: var(--bg); }
+    .albo-header { text-align: center; margin-bottom: 48px; }
+    .albo-header h2 { font-size: clamp(30px, 4vw, 52px); font-weight: 800; letter-spacing: -0.03em; margin-top: 0; }
+    .albo-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+		row-gap: 10px;    /* 2. Riduce lo spazio verticale tra una riga e l'altra (da 14px) */
+  	column-gap: 14px; /* Mantiene lo spazio corretto tra le colonne affiancate */
+ 	 align-items: start; }
+    .albo-card {
+      display: flex; gap: 14px; padding: 8px; padding-bottom: 0px; border-radius: 14px;
+      border: 1px solid var(--border); background: var(--card); transition: border-color 0.2s;
+    }
+    .albo-card:hover { border-color: rgba(220,38,38,0.3); }
+    .albo-year {
+      flex-shrink: 0; width: 48px; height: 48px; border-radius: 50%;
+      background: var(--primary-light); display: flex; align-items: center;
+      justify-content: center; font-weight: 900; font-size: 11px;
+      color: var(--primary); text-align: center; line-height: 1.2;
+    }
+    .albo-card h3 { font-size: 14px; font-weight: 700; margin-bottom: 4px; }
+    .albo-card p { font-size: 12px; color: var(--muted); line-height: 1.4; }
+	
+	.section-divider {
+    border: none;
+    border-top: 3px dotted var(--primary);
+    width: 50%; /* Molto corta, elegante al centro */
+    margin: 60px auto;
+}
+	
+	/* ── SOCIAL LINKS ── */
+.footer-social {
+  display: flex;
+  gap: 14px;
+  margin-top: 18px;
+}
+
+.footer-social a {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.06);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  transition:
+    background 0.25s ease,
+    transform 0.25s ease;
+}
+
+.footer-social a:hover {
+  background: var(--primary);
+  transform: translateY(-2px);
+}
+
+.footer-social svg {
+  width: 18px;
+  height: 18px;
+  fill: white;
+}
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      .two-col { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr; }
+      nav { display: none; }
+      .hero-content { padding-left: 24px; }
+    }
+	
+	/* ── MOBILE MENU ── */
+.menu-toggle {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  cursor: pointer;
+  padding: 8px;
+  background: none;
+  border: none;
+}
+.menu-toggle span {
+  display: block;
+  width: 24px;
+  height: 2px;
+  background: var(--fg);
+  border-radius: 2px;
+  transition: all 0.3s;
+}
+
+/* Stato aperto */
+.menu-toggle.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.menu-toggle.open span:nth-child(2) { opacity: 0; }
+.menu-toggle.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+nav.mobile-open {
+  display: flex !important;
+  flex-direction: column;
+  position: absolute;
+  top: 64px;
+  left: 0; right: 0;
+  background: rgba(252,252,252,0.97);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(0,0,0,0.06);
+  padding: 16px 24px 24px;
+  gap: 4px;
+}
+nav.mobile-open a {
+  padding: 12px 0;
+  border-bottom: 1px solid rgba(0,0,0,0.05);
+  font-size: 14px;
+}
+
+@media (max-width: 768px) {
+  nav { display: none; }
+  .menu-toggle { display: flex; }
+  .nav-cta { display: none; } /* nascondi il btn Partecipa su mobile se vuoi */

@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Biblioteca dello Sport Gianni Mura — Altropallone</title>
+  
+  <link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css">
+  
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    
+    :root {
+      --gold: #b7b326;
+      --dark: #7f7a1e;
+      --gold-light: rgba(183,179,38,0.12);
+      --cream: #f5f4e8;
+      --muted-stone: #7a7560;
+      --fg: #141414;
+    }
+    
+    body { font-family: 'Jost', sans-serif; background: var(--cream); color: #2a2a1e; line-height: 1.6; scroll-behavior: smooth; }
+
+    /* Forzatura cromatica sull'header */
+    header {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      background: rgba(245,244,232,0.88) !important; backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(127,122,30,0.12) !important;
+    }
+    .logo { color: var(--dark) !important; }
+    .logo-text { color: var(--dark) !important; }
+    nav a { color: var(--muted-stone) !important; }
+    nav a:hover, nav a.active { color: var(--gold) !important; }
+    header .btn { background: var(--gold) !important; color: white !important; }
+
+    /* Elementi Layout */
+    .container { max-width: 1280px; margin: 0 auto; padding: 0 24px; }
+    .section-label { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.3em; color: var(--gold); display: block; margin-bottom: 16px; }
+
+    /* Hero Section */
+    .hero-mura { min-height: 75vh; display: flex; align-items: flex-end; padding-bottom: 80px; position: relative; overflow: hidden; background-color: var(--dark); }
+    .hero-mura .hero-bg { position: absolute; inset: 0; }
+    .hero-mura .hero-bg img { width: 100%; height: 100%; object-fit: cover; opacity: 0.20; }
+    .hero-mura .hero-content { position: relative; z-index: 10; padding-top: 140px; }
+    .hero-mura h1 { font-size: clamp(44px, 6.5vw, 92px); font-weight: 900; color: white; letter-spacing: -0.03em; line-height: 1.1; margin-bottom: 24px; }
+    .hero-mura h1 .accent { color: var(--gold); }
+    .hero-mura .quote { font-size: 18px; font-style: italic; color: var(--gold); margin-bottom: 16px; font-weight: 500; }
+    .hero-mura p { font-size: 18px; color: rgba(255,255,255,0.75); max-width: 580px; line-height: 1.7; }
+
+    /* Due Colonne */
+    .gianni { padding: 96px 24px; background: var(--cream); }
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; }
+    .two-col img { width: 100%; max-width: 450px; height: auto; object-fit: cover; border-radius: 12px; }
+    .text h2 { font-size: clamp(28px, 3vw, 40px); font-weight: 800; letter-spacing: -0.03em; color: var(--dark); margin-bottom: 20px; }
+    .text p { color: var(--muted-stone); font-size: 15px; line-height: 1.75; margin-bottom: 14px; }
+
+    /* Statistiche */
+    .stats-section { background: var(--dark); padding: 80px 24px; border-bottom: 1px solid rgba(255,255,255,0.05); }
+    .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 32px; text-align: center; }
+    .stat-value { font-size: clamp(40px, 5vw, 56px); font-weight: 900; color: white; letter-spacing: -0.04em; }
+    .stat-label { font-size: 12px; color: rgba(255,255,255,0.65); text-transform: uppercase; letter-spacing: 0.15em; margin-top: 6px; }
+
+    /* Manifesto */
+    .manifesto-section { background-color: var(--cream); padding-block: 110px; border-bottom: 1px solid rgba(127,122,30,0.12); }
+    .manifesto-container { max-width: 1100px; margin: 0 auto; padding: 0 24px; text-align: center; }
+    .manifesto-content p { font-size: clamp(15px, 1.8vw, 17.5px); line-height: 1.8; color: #3a3a2e; font-weight: 400; max-width: 920px; margin: 0 auto 28px; letter-spacing: -0.01em; text-wrap: balance; }
+
+    /* Sezioni */
+    .sezioni { padding: 96px 24px; background: var(--dark); }
+    .sezioni-header { text-align: center; margin-bottom: 60px; }
+    .sezioni-header h2 { font-size: clamp(28px, 4vw, 48px); font-weight: 800; color: white; letter-spacing: -0.03em; }
+    .sezioni-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 24px; }
+    .sezione-card { padding: 40px 32px; border-radius: 16px; text-align: left; background: rgba(183,179,38,0.08); border: 1px solid rgba(183,179,38,0.20); transition: all 0.2s ease; display: flex; flex-direction: column; justify-content: space-between; }
+    .sezione-card:hover { background: rgba(183,179,38,0.14); border-color: var(--gold); }
+    .sezione-card h3 { font-size: 20px; font-weight: 800; color: white; margin-bottom: 14px; letter-spacing: -0.02em; border-left: 3px solid var(--gold); padding-left: 12px; }
+    .sezione-card p { font-size: 14px; color: rgba(255,255,255,0.65); line-height: 1.7; }
+    .sezione-card .card-link { color: var(--gold); font-size: 13px; font-weight: 700; text-decoration: none; text-transform: uppercase; letter-spacing: 0.05em; margin-top: 20px; display: inline-block; }
+
+    /* Info Logistica */
+    .info-logistica { padding: 96px 24px; background: var(--cream); border-bottom: 1px solid rgba(127,122,30,0.12); }
+    .info-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; }
+    .info-block h3 { font-size: 24px; color: var(--dark); margin-bottom: 16px; font-weight: 800; }
+    .orari-list { list-style: none; margin-top: 16px; }
+    .orari-list li { padding: 10px 0; border-bottom: 1px solid rgba(127,122,30,0.15); display: flex; justify-content: space-between; font-size: 15px; }
+    .orari-list li strong { color: var(--dark); }
+
+    /* Social */
+    .social-banner { background: var(--cream); padding-bottom: 48px; text-align: center; }
+    .social-inner { padding-top: 48px; }
+    .social-inner h3 { font-size: 24px; font-weight: 800; color: var(--dark); margin-bottom: 12px; }
+    .social-inner p { color: var(--muted-stone); max-width: 500px; margin: 0 auto 20px; font-size: 15px; }
+    .btn-instagram { display: inline-flex; align-items: center; gap: 10px; background: var(--dark); color: white; text-decoration: none; padding: 12px 24px; border-radius: 4px; font-size: 14px; font-weight: 600; transition: background 0.2s; }
+    .btn-instagram:hover { background: var(--gold); }
+    .btn-instagram svg { width: 18px !important; height: 18px !important; fill: currentColor !important; }
+
+    /* CTA */
+    .cta { padding: 48px 24px 96px; background: var(--cream); }
+    .cta-box { background: rgba(127, 122, 30, 0.07); border: 1px solid rgba(127, 122, 30, 0.15); padding: 60px 40px; border-radius: 20px; max-width: 960px; margin: 0 auto; text-align: center; }
+    .cta-box h2 { font-size: clamp(28px, 3.5vw, 42px); font-weight: 800; color: var(--dark); margin-bottom: 16px; }
+    .cta-box p { color: var(--muted-stone); max-width: 540px; margin: 0 auto 32px; font-size: 16px; }
+    .cta-box .btn { background: var(--gold) !important; color: white !important; font-size: 14px; padding: 14px 32px; display: inline-block; text-decoration: none; font-weight: 600; border-radius: 4px; }
+
+    /* Footer */
+    footer { padding: 40px 24px; text-align: center; background: var(--dark) !important; }
+    footer p { color: rgba(255,255,255,0.40) !important; font-size: 13px; }
+
+    @media (max-width: 768px) {
+      .two-col, .info-grid { grid-template-columns: 1fr; gap: 40px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <div class="nav-inner" style="display:flex; justify-content:space-between; align-items:center; max-width:1200px; margin:0 auto; padding: 15px 24px;">
+      <a href="index.html" class="logo">
+        <img src="img/lg-altropallone.svg" alt="AltroPallone" style="width:160px;">
+      </a>  
+      <nav>
+        <a href="chi-siamo.html">Chi Siamo</a>
+        <a href="il-premio.html">Il Premio</a>
+        <a href="progetti.html">I Progetti</a>
+        <a href="bibliotecadellosportgiannimura.html" class="active">La Biblioteca</a>
+        <a href="contatti.html" class="btn btn-menu">Partecipa</a>
+      </nav>
+      <button class="menu-toggle" id="menuToggle" onclick="toggleMenu()">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero-mura">
+    <div class="hero-bg">
+      <img src="img/sfondo_biblioteca.jpg" alt="Biblioteca dello Sport" />
+    </div>
+    <div class="container">
+      <div class="hero-content">
+        <div class="quote">«A differenza della vita, nello sport non basta sembrare e apparire, bisogna essere.»</div>
+        <h1>La Biblioteca<br/><span class="accent">dello Sport</span><br/>Gianni Mura</h1>
+        <p>Un progetto di Altropallone che nasce per portare lo sport dentro la dimensione della cultura pubblica. Dove lo sport smette di essere solo risultato e torna a essere racconto.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- GIANNI MURA -->
+  <section class="gianni">
+    <div class="container">
+      <div class="two-col">
+        <div class="text">
+          <span class="section-label">L'Eredità Culturale</span>
+          <h2>Gianni Mura</h2>
+          <p>Gianni Mura è stato uno dei più grandi narratori del giornalismo italiano. Aveva due grandi amori sportivi: il calcio e il ciclismo. Per il primo tenne ogni domenica la rubrica <em>Sette giorni di cattivi pensieri</em>. Per il secondo, soprattutto seguendo il Tour de France, scrisse alcune delle pagine più belle del giornalismo italiano, mescolando cronaca, letteratura e vita.</p>
+          <p>La Biblioteca, a lui intitolata, ne raccoglie l'eredità più autentica: l'idea che il racconto sportivo sia uno strumento per capire la società, creare legami profondi e dare valore al senso delle cose.</p>
+        </div>
+        <div style="text-align: center;">
+          <img src="img/ritratto_GMura.png" alt="Ritratto Gianni Mura" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATISTICHE -->
+  <div class="stats-section">
+    <div class="container">
+      <div class="stats-grid">
+        <div>
+          <div class="stat-value">2.500+</div>
+          <div class="stat-label">Volumi nel catalogo</div>
+        </div>
+        <div>
+          <div class="stat-value">180+</div>
+          <div class="stat-label">Soci attivi</div>
+        </div>
+        <div>
+          <div class="stat-value">&infin;</div>
+          <div class="stat-label">Incontri</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MANIFESTO -->
+  <section id="manifesto" class="manifesto-section">
+    <div class="manifesto-container">
+      <span class="section-label" style="margin-bottom: 16px;">perché abbiamo aperto</span>
+      <h2 style="font-size: clamp(32px, 4vw, 44px); font-weight: 800; color: var(--dark); letter-spacing: -0.02em; margin-bottom: 48px;">Il Manifesto</h2>
+      <div class="manifesto-content">
+        <p>Crediamo nella forza di un pallone. Crediamo nella forza delle parole e della letteratura. Crediamo che ogni biblioteca che nasce sia anche un ponte. E che la costruzione di un ponte, in ogni senso, è sempre un gesto di pace.</p>
+        <p>Crediamo nella magia del gioco, nella partecipazione, nella competizione e nel rispetto. Crediamo nello sport e nella cultura come collanti sociali e civili, come strumenti di lotta al razzismo e ad ogni forma di discriminazione.</p>
+        <p>Crediamo nella forza del racconto, della narrazione che rende immortali campioni e gregari, brocchi e sparring partner, salite e traguardi, stadi e città. Crediamo che ogni partita, corsa, gara, Olimpiade racconti tante vite in una sola; un po’ come Milano, che è tante città diverse in una sola.</p>
+        <p>Crediamo nell’articolo 33 della Costituzione che “riconosce il valore educativo, sociale e di promozione del benessere psicofisico dell’attività sportiva in tutte le sue forme”.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SPAZI E ATTIVITÀ -->
+  <section class="sezioni">
+    <div class="container">
+      <div class="sezioni-header">
+        <span class="section-label" style="color: rgba(255,255,255,0.7);">Cosa Facciamo</span>
+        <h2>Spazio e attività</h2>
+      </div>
+      <div class="sezioni-grid">
+        <div class="sezione-card">
+          <div><h3>Libri e pubblicazioni</h3><p>Un patrimonio di oltre 2.500 volumi in costante crescita, inclusi i libri personali di Gianni Mura donati dalla famiglia. Lo spazio è interamente integrato nel Sistema Bibliotecario Milanese.</p></div>
+        </div>
+        <div class="sezione-card">
+          <div><h3>Incontri e eventi</h3><p>Un fitto calendario di rassegne culturali, presentazioni editoriali e dibattiti pubblici per trasformare la passione sportiva individuale in un momento di confronto collettivo.</p></div>
+          <a href="https://www.instagram.com/bibliotecadellosportgiannimura/" target="_blank" rel="noopener" class="card-link">Scopri i prossimi appuntamenti</a>
+        </div>
+        <div class="sezione-card">
+          <div><h3>Podcast e iniziative</h3><p>Spazio alla produzione multimediale e a progetti educativi strutturati per le scuole e le realtà sociali del territorio, usando lo sport come linguaggio di inclusione.</p></div>
+        </div>
+        <div class="sezione-card">
+          <div><h3>Spazio aperto</h3><p>Una sala studio a libero accesso gratuito dotata di connessione Wi-Fi, pensata per accogliere studenti, ricercatori e cittadini all'interno del quartiere.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LOGISTICA -->
+  <section class="info-logistica">
+    <div class="container">
+      <div class="info-grid">
+        <div class="info-block">
+          <h3>Sede</h3>
+          <p style="color: var(--muted-stone); margin-bottom: 16px;">La Biblioteca si trova in <strong>Via Federico Confalonieri 3</strong>, nel cuore del quartiere Isola a Milano. Una scelta di campo precisa: abitare una palazzina popolare dove la Milano delle case di ringhiera incontra i nuovi profili dei grattacieli.</p>
+        </div>
+        <div class="info-block">
+          <h3>Orari di Apertura</h3>
+          <ul class="orari-list">
+            <li><span>Martedì</span> <strong>14:00 — 18:00</strong></li>
+            <li><span>Giovedì</span> <strong>14:00 — 21:00</strong></li>
+            <li><span>Sabato</span> <strong>09:30 — 13:00 / 15:00 — 17:30</strong></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SOCIAL -->
+  <section class="social-banner">
+    <div class="container">
+      <div class="social-inner">
+        <span class="section-label" style="margin-bottom: 8px;">Vita in Biblioteca</span>
+        <h3>Segui gli eventi giorno per giorno</h3>
+        <p>Pubblichiamo il calendario degli incontri, le novità del catalogo e le iniziative della Biblioteca.</p>
+        <a href="https://www.instagram.com/bibliotecadellosportgiannimura/" target="_blank" rel="noopener" class="btn-instagram">
+          <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.051.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"/></svg>
+          @bibliotecadellosportgiannimura
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta">
+    <div class="container">
+      <div class="cta-box">
+        <span class="section-label">Partecipa al progetto</span>
+        <h2>Sostieni la Biblioteca</h2>
+        <p>La biblioteca cresce grazie al contributo di tutti. Se vuoi donare libri, iscriverti all'associazione o proporre iniziative, scrivici.</p>
+        <a href="contatti.html" class="btn">Contattaci</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container">
+      <p>© 2026 AltroPallone. Biblioteca dello Sport Gianni Mura. Tutti i diritti riservati.</p>
+    </div>
+  </footer>
+
+  <script>
+    function toggleMenu() {
+      const nav = document.querySelector('nav');
+      const btn = document.getElementById('menuToggle');
+      nav.classList.toggle('mobile-open');
+      btn.classList.toggle('open');
+    }
+  </script>
+</body>
+</html>
